@@ -1039,6 +1039,8 @@ impl ToolOperation for TextPreview {
 
         Some(Box::new(TextOperation {
             position: self.bounding_box.position(),
+            // TODO: Verify this is correct and shouldn't be read in from somewhere preexisting
+            scale: Point { x: 1.0, y: 1.0 },
             spans,
             color: self.color,
             font_size: self.font_size,

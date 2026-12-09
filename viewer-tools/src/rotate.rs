@@ -11,6 +11,12 @@ pub enum RotateDirection {
     Right,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FlipDirection {
+    Horizontal,
+    Vertical,
+}
+
 impl RotateDirection {
     #[must_use]
     pub const fn inverse(&self) -> Self {

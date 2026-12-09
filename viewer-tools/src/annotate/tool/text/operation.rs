@@ -8,7 +8,7 @@ use crate::{
         preview::{TextEditState, TextPreview},
         rotated_footprint, span_attrs,
     },
-    rotate::RotateDirection,
+    rotate::{RotateDirection, FlipDirection},
 };
 use cosmic::{
     Renderer,
@@ -32,6 +32,7 @@ use std::f32::consts::FRAC_PI_2;
 #[derive(Debug, Clone)]
 pub struct TextOperation {
     pub position: Point,
+    pub scale: Point,
     pub spans: Vec<TextSpan>,
     pub color: Color,
     pub font_size: f32,
@@ -246,6 +247,8 @@ impl ToolOperation for TextOperation {
             frame.translate(Vector::new(-center.x, -center.y));
         }
 
+        frame.scale_nonuniform(Vector::new(self.scale.x, self.scale.y));
+ 
         if selected {
             let border_w = BORDER_WIDTH;
             let accent: Color = cosmic::theme::active().cosmic().accent_color().into();
@@ -490,6 +493,20 @@ impl ToolOperation for TextOperation {
         self.bounding_box.y -= region.y;
     }
 
+    fn transform_flip(&mut self, direction: FlipDirection) {
+        match direction {
+            FlipDirection::Horizontal => {
+                //frame.scale_nonuniform(Vector::new(-1, 1))
+                eprintln!("flipping text horizontally");
+                self.scale.x *= -1.0;
+            }
+            FlipDirection::Vertical => {
+                eprintln!("flipping text vertically");
+                //frame.scale_nonuniform(Vector::new(1, -1))
+                self.scale.y *= -1.0;
+            }
+        };
+    }
     fn movable(&self) -> bool {
         true
     }

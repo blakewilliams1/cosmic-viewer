@@ -66,14 +66,11 @@ use viewer_core::{
 };
 use viewer_toolbar::{ItemPriority, ToolbarItem, ToolbarMode, responsive_toolbar};
 use viewer_tools::{
-    FONT_SIZE_PRESETS_PT, ToolOperation,
-    annotate::{
+    FONT_SIZE_PRESETS_PT, ToolOperation, annotate::{
         AnnotateColor, AnnotateTool, HighlighterPreview, PenPreview, ShapeKind, ShapePreview,
         TextDragHandle, TextOperation, TextPreview,
         tool::{FONT_SIZE_LABELS, pt_to_px},
-    },
-    crop::{CropOperation, CropRatio, CropSelection},
-    rotate::{RotateDirection, RotateOperation},
+    }, crop::{CropOperation, CropRatio, CropSelection}, rotate::{FlipDirection, RotateDirection, RotateOperation},
 };
 use viewer_widgets::dashed_shape::DashedBorder;
 
@@ -222,7 +219,7 @@ impl CosmicViewer {
                     .file_name()
                     .map(|f| f.to_string_lossy().to_string())
                     .unwrap_or_default(),
-                None => "No Open File".to_string(),
+                None => fl!("no-file-title"),
             };
 
             let window_title = format!("{title} - {}", fl!("app-name"));
@@ -590,6 +587,22 @@ impl CosmicViewer {
         // TODO: Implement editing tools for gifs and other animated formats
         if self.viewport.image().map_or(0, |image| image.frames.len()) <= 1 {
             toolbar = toolbar
+                .start(
+                    ToolbarItem::new(icon_btn(
+                        "object-flip-horizontal-symbolic",
+                        fl!("flip-horizontal"),
+                        ViewerMessage::Edit(EditMessage::Flip(FlipDirection::Horizontal)),
+                    ))
+                    .priority(ItemPriority::Essential),
+                )
+                .start(
+                    ToolbarItem::new(icon_btn(
+                        "object-flip-vertical-symbolic",
+                        fl!("flip-vertical"),
+                        ViewerMessage::Edit(EditMessage::Flip(FlipDirection::Vertical)),
+                    ))
+                    .priority(ItemPriority::Essential),
+                )
                 .start(
                     ToolbarItem::new(icon_btn(
                         "markup-symbolic",
@@ -2027,7 +2040,7 @@ impl Application for CosmicViewer {
 
                 return future(async move {
                     let mut dialog = file_chooser::save::Dialog::new()
-                        .title("Save Image As...".to_string())
+                        .title(fl!("unsaved-save-as"))
                         .file_name(suggested);
                     if let Some(directory) = directory {
                         dialog = dialog.directory(directory);
@@ -3533,6 +3546,19 @@ impl Application for CosmicViewer {
                                 Default::default(),
                             )));
                         }
+                    }
+                    EditMessage::Flip(direction) => {
+                        if let Some(img) = self.viewport.working_image_mut() {
+                            match direction {
+                                FlipDirection::Horizontal => {
+                                    *img = img.fliph();
+                                }
+                                FlipDirection::Vertical => {
+                                    *img = img.flipv();
+                                }
+                            };
+                        }
+                        self.viewport.rebuild_display();
                     }
                     EditMessage::RotateLeft => {
                         let bounds = self.viewport.last_bounds().get();

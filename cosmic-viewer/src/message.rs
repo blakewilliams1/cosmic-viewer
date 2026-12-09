@@ -15,8 +15,7 @@ use trash::TrashItem;
 use viewer_canvas::CanvasMessage;
 use viewer_config::AppTheme;
 use viewer_tools::{
-    annotate::{AnnotateColor, AnnotateTool},
-    crop::CropRatio,
+    annotate::{AnnotateColor, AnnotateTool}, crop::CropRatio, rotate::FlipDirection,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -130,6 +129,7 @@ pub enum EditMessage {
     CropRatio(CropRatio),
     RotateLeft,
     RotateRight,
+    Flip(FlipDirection),
     ShapePopupOpen,
     ShapePopupClose,
     StrokePopupToggle,

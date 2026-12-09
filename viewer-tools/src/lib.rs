@@ -8,12 +8,13 @@ pub mod rotate;
 // Re-exports
 pub use crate::annotate::FONT_SIZE_PRESETS_PT;
 
-use crate::rotate::RotateDirection;
+use crate::rotate::{FlipDirection, RotateDirection};
 use cosmic::{
     Renderer,
     iced::{Color, Point, Rectangle, Size, mouse, widget::canvas::Frame},
 };
 use image::DynamicImage;
+//use viewer_canvas::{CanvasImage};
 use std::{any::Any, fmt::Debug};
 
 /// A tool operation that can be draw as an overlay and applied to an image.
@@ -74,6 +75,9 @@ pub trait ToolOperation: Debug {
 
     /// Transform this operation's coordinates for a crop.
     fn transform_crop(&mut self, _region: Rectangle) {}
+
+    /// Transform this operation's pixels for a flip.
+    fn transform_flip(&mut self, direction: FlipDirection) {}
 
     fn bounds(&self) -> Option<Rectangle> {
         None

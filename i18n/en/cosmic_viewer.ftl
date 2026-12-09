@@ -1,6 +1,7 @@
 # Application
 app-name = COSMIC Viewer
 app-description = Image viewer for the COSMIC desktop
+no-file-title = No Open File
 
 ## About
 menu-about = About COSMIC Viewer...
@@ -61,6 +62,8 @@ toolbar-rotate-left = Rotate Left
 toolbar-rotate-right = Rotate Right
 toolbar-zoom-in = Zoom in
 toolbar-zoom-out = Zoom out
+flip-horizontal = Flip horizontally
+flip-vertical = Flip vertically
 toolbar-fullscreen = Fullscreen
 toolbar-save = Save
 toolbar-save-as = Save as

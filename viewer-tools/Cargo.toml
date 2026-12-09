@@ -15,5 +15,7 @@ libcosmic.workspace = true
 image.workspace = true
 tiny-skia = "0.12.0"
 
+#viewer-canvas = { path = "../viewer-canvas" }
+
 [lints]
 workspace = true
